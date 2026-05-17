@@ -3,7 +3,7 @@
 Predicting which supermarket customers will accept a marketing campaign, and
 turning that into actionable segmentation.
 
-**Stack:** Python · pandas · scikit-learn · scipy / statsmodels · seaborn
+**Stack:** Python · pandas · scikit-learn · scipy / statsmodels · seaborn · DuckDB (SQL companion)
 
 ---
 
@@ -115,11 +115,23 @@ SupermarketCustomerAnalysis/
 ├── SupermarketCustomer.ipynb              # main analysis (run top-to-bottom)
 ├── SupermarketCustomers.csv               # raw data (tab-separated)
 ├── Supermarket Customers Data Dictionary.pdf
+├── sql/                                   # SQL re-implementation (DuckDB)
+│   ├── 00_setup.sql        ... 05_segmentation.sql
+│   └── README.md
 ├── requirements.txt
 ├── .gitignore
 ├── README.md
 └── LEARNING_ROADMAP.md                    # personal learning plan
 ```
+
+## SQL Companion
+
+The same cleaning, EDA, and segmentation steps are re-implemented in pure
+SQL under [`sql/`](sql/README.md), running on DuckDB (no server install,
+just `pip install duckdb`). It exists to show the analysis is reproducible
+in the language hiring managers test for — including window functions,
+CTEs, and conditional aggregates. See [`sql/README.md`](sql/README.md) for
+the file-by-file skill map and a notebook ↔ SQL cross-check.
 
 ## How to Run
 

@@ -5,18 +5,21 @@ A personal learning plan to take this portfolio from *bootcamp-grade* to
 
 ---
 
-## 1. SQL (currently missing — highest priority)
+## 1. SQL (partially done — keep building)
 
-You have a Python notebook but no SQL anywhere. Most DA interviews are 60%+
-SQL.
+A SQL re-implementation of this project now lives under [`sql/`](sql/README.md)
+using DuckDB: cleaning, EDA, responder-vs-non comparison, and an RFM
+segmentation built with `NTILE`, `RANK`, and `ROW_NUMBER`. That covers the
+"can you reproduce the analysis in SQL" interview question. Still to do:
 
-- **Core:** `SELECT`, `JOIN` (all kinds), `GROUP BY`, `HAVING`, subqueries.
-- **Intermediate:** CTEs, `WINDOW` functions (`ROW_NUMBER`, `RANK`,
-  `LAG`/`LEAD`, running totals, moving averages).
-- **Practice:** [DataLemur](https://datalemur.com), [StrataScratch](https://www.stratascratch.com),
-  LeetCode's database problems.
-- **Project idea:** load `cleaned_supermarket_data.csv` into DuckDB or
-  Postgres and re-implement the EDA in SQL — same answers, two languages.
+- **Practice on real problems**, not your own data:
+  [DataLemur](https://datalemur.com), [StrataScratch](https://www.stratascratch.com),
+  LeetCode database. Target 30 medium+ problems before you start applying.
+- **Stretch topics:** recursive CTEs, `LAG`/`LEAD`, `PERCENTILE_CONT`,
+  pivot/unpivot, query optimisation (`EXPLAIN`).
+- **One real Postgres project**: move beyond DuckDB by deploying a small
+  schema to Supabase or Neon — the interview question "have you used a real
+  database" expects a yes.
 
 ## 2. Statistics — beyond p-values
 
@@ -101,7 +104,7 @@ one in each of two other domains:
 | Weeks | Focus | Deliverable |
 |---|---|---|
 | 1–2 | SQL fundamentals + window functions | 20 problems solved on DataLemur |
-| 3–4 | Re-implement this project in SQL on DuckDB | New repo, linked from this one |
+| 3–4 | ~~Re-implement this project in SQL~~ ✅ done in `sql/`. Next: 10 advanced window problems. | Solved problems committed to a notes repo |
 | 5–6 | A/B testing theory + a simulated A/B project | Notebook + writeup |
 | 7–8 | Time-series forecasting project (new dataset) | Repo with README, models, dashboard |
 | 9–10 | Build a real Tableau / Power BI dashboard on this dataset | Live link in README |
@@ -109,8 +112,8 @@ one in each of two other domains:
 
 ## Honest opinion
 
-The biggest single gap in your profile right now is **SQL** and **a real
-interactive dashboard**. Fix those two and you are no longer a "bootcamp
-grad with a notebook" — you are a working data analyst. The modeling and
-segmentation we just added closes the gap on the *analytical* side; SQL +
-dashboard closes the gap on the *production* side.
+With the `sql/` folder added, the SQL gap is no longer "missing entirely"
+— it is now "needs more reps". The remaining biggest gap is **a real
+interactive dashboard** (Tableau Public or Power BI) with a live link in
+the README. The modeling, segmentation, *and* SQL we have now close the
+analytical side; the dashboard closes the production side.
