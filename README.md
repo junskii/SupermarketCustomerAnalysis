@@ -134,16 +134,29 @@ kampanye sebaiknya diprioritaskan.
 
 ## Rekomendasi
 
-1. **Urutkan berdasarkan skor, jangan pakai aturan tunggal.** Gunakan
-   `predict_proba` untuk menilai setiap pelanggan dan sasar decile teratas.
-   Ini lebih efektif daripada aturan satu variabel apa pun.
-2. **Keterlibatan sebelumnya adalah sinyal terbaik.** Pelanggan yang pernah
-   menerima kampanye apa pun merespons jauh di atas rata-rata — buat jalur
-   loyalitas/VIP khusus untuk grup ini.
-3. **Keluarkan segmen *Low-Engagement* dari kampanye luas** untuk menghemat
-   budget, atau buat penawaran reaktivasi terpisah untuk mereka.
-4. **Jangan mengklaim uplift tanpa pengukuran.** Estimasi "+X%" apa pun harus
-   berasal dari model yang dievaluasi pada holdout atau dari A/B test.
+1. **Prioritaskan kontak berdasarkan skor kemungkinan merespons, bukan
+   aturan tunggal seperti "income tinggi saja".** Tiap pelanggan bisa diberi
+   skor kemungkinan merespons kampanye berikutnya. Hubungi dulu 10%
+   pelanggan dengan skor tertinggi — cara ini menangkap lebih banyak calon
+   responden per rupiah budget kampanye dibanding menyasar berdasarkan satu
+   kriteria demografis saja.
+2. **Riwayat keterlibatan adalah sinyal terkuat — jadikan dasar program
+   loyalitas.** Pelanggan yang pernah menerima tawaran kampanye sebelumnya
+   jauh lebih mungkin merespons lagi. Buat jalur komunikasi atau program
+   loyalitas khusus untuk pelanggan yang sudah pernah merespons — mereka
+   adalah investasi dengan hasil paling tinggi.
+3. **Fokuskan budget ke segmen High-Value Loyal, kurangi ke segmen
+   Low-Engagement.** Segmen High-Value Loyal (~9% pelanggan) merespons
+   3,6× lebih tinggi dari rata-rata — jadikan target utama kampanye
+   berikutnya. Segmen Low-Engagement (tingkat respons ~5%) sebaiknya
+   dikeluarkan dari kampanye massal untuk menghemat budget, atau diberi
+   penawaran reaktivasi yang berbeda (misalnya promo comeback), bukan
+   kampanye standar.
+4. **Uji dulu sebelum mengklaim hasil.** Sebelum benar-benar mengubah
+   strategi kampanye berdasarkan temuan ini, validasi dulu lewat uji A/B
+   skala kecil (misalnya coba di satu wilayah dulu) — supaya kenaikan
+   respons yang diklaim benar-benar terbukti karena strategi baru, bukan
+   kebetulan.
 
 ## Struktur Repo
 
