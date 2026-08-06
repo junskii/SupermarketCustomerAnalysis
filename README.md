@@ -1,265 +1,159 @@
 # Supermarket Customer Analysis
 
-**Python · Data Analysis · Statistical Testing · Business Intelligence · Customer Segmentation**  
-A comprehensive data analysis project for identifying customer characteristics that predict marketing campaign response.  
-The project implements robust data cleaning, feature engineering, exploratory data analysis (EDA), and inferential statistics using Python fundamentals, pandas operations, statistical testing (t-test, chi-square), and data visualization to provide actionable business insights for improving marketing campaign effectiveness.
+Predicting which supermarket customers will accept a marketing campaign, and
+turning that into actionable segmentation.
 
-## Project Overview
-
-This project analyzes supermarket customer data to identify characteristics that predict campaign response. The analysis uses various data science techniques including data cleaning, feature engineering, exploratory data analysis (EDA), and inferential statistics to provide actionable business insights for improving marketing campaign effectiveness.
-
-**Problem Statement:** Identify customer characteristics that are most likely to respond to promotional campaigns in the future.
-
-## Objectives
-
-1. Describe customer characteristics based on campaign response
-2. Identify features that are most correlated with campaign success
-3. Provide actionable recommendations for the supermarket to improve campaign effectiveness
-
-## Dataset
-
-- **Source:** Supermarket Customers Dataset
-- **Size:** 2,240 rows × 29 columns (after cleaning: 2,216 rows)
-- **Features:** 
-  - Demographics: Year_Birth, Education, Marital_Status, Income
-  - Purchase Behavior: MntWines, MntFruits, MntMeatProducts, MntFishProducts, MntSweetProducts, MntGoldProds
-  - Channel Usage: NumWebPurchases, NumCatalogPurchases, NumStorePurchases, NumDealsPurchases
-  - Campaign Response: Response (target variable)
-  - Other: Recency, NumWebVisitsMonth, AcceptedCmp1-5, etc.
-
-## Tools & Technologies
-
-- **Python 3.x**
-- **Libraries:**
-  - `pandas` - Data manipulation, cleaning, and analysis
-  - `numpy` - Numerical computing and array operations
-  - `matplotlib` - Data visualization and plotting
-  - `seaborn` - Statistical data visualization and styling
-  - `scipy.stats` - Statistical tests (ttest_ind, chi2_contingency, skew)
-- **Development Environment:**
-  - Jupyter Notebook for interactive analysis
-  - Tab-separated CSV file format for data input
-
-## Project Structure
-
-```
-Supermarket Customer Analysis/
-│
-├── SupermarketCustomer.ipynb          # Main analysis notebook
-├── SupermarketCustomers.csv          # Raw dataset (tab-separated)
-├── cleaned_supermarket_data.csv      # Cleaned dataset (output)
-├── README.md                          # This file
-└── Supermarket Customers Data Dictionary.pdf  # Data dictionary
-```
-
-## Analysis Workflow
-
-1. **Data Overview**
-   - Initial data exploration
-   - Data type checking
-   - Missing value identification
-
-2. **Data Cleaning & Preparation**
-   - Missing value handling (24 missing values in Income column, ~1.07% of data)
-   - Duplicate checking (no duplicates found)
-   - Date conversion (Dt_Customer to datetime format)
-   - Outlier detection and handling (winsorization for Income using 95th percentile)
-   - Feature engineering (9 new features created):
-     - **TotalSpending**: Sum of all product category spending (MntWines, MntFruits, etc.)
-     - **TotalPurchases**: Sum of purchases across all channels
-     - **AvgTransactionValue**: Average spending per transaction
-     - **Customer Tenure**: Days/Months/Years since first customer registration
-     - **Customer Lifetime Value (CLV)**: Annualized spending per customer
-     - **DominantChannel**: Primary purchase channel (Store/Web/Catalog)
-     - **FavoriteCategory**: Most purchased product category
-     - **RFM Segments**: Recency, Frequency, Monetary segmentation (R_Segment, F_Segment, M_Segment, RFM_Score)
-     - **Campaign Engagement**: Total campaigns accepted and engagement rate
-
-3. **Exploratory Data Analysis (EDA)**
-   - Univariate analysis with descriptive statistics and skewness:
-     - Income (mean: $51,482, median: $51,381)
-     - MntWines (wine spending patterns)
-     - Recency (days since last purchase)
-     - NumDealsPurchases (promotion sensitivity)
-     - NumWebVisitsMonth (digital engagement)
-   - Categorical variable analysis:
-     - Education distribution (Graduation: 50.4%, PhD: 21.7%, Master: 16.5%)
-     - Marital_Status distribution (Married: 38.7%, Together: 25.9%, Single: 21.3%)
-   - Response rate overview: **15.03%** (333 out of 2,216 customers)
-   - Data visualization: Box plots, histograms, bar charts, count plots
-
-4. **Inferential Analysis**
-   - **Helper Functions Created:**
-     - `ttest_with_effect_size()`: Performs t-test and calculates Cohen's d effect size
-     - `chi2_with_effect_size()`: Performs chi-square test and calculates Cramer's V effect size
-     - `compare_responders_vs_nonresponders()`: Creates side-by-side comparison visualizations
-   - **Independent t-tests** for numeric variables:
-     - Income vs Response
-     - MntWines vs Response
-     - Additional variables: TotalSpending, TotalPurchases, Recency, NumCatalogPurchases, NumWebPurchases, NumStorePurchases, CLV, AvgTransactionValue
-   - **Chi-square tests** for categorical variables:
-     - Education vs Response
-     - Marital_Status vs Response
-   - **Effect size calculations**: Cohen's d (for t-tests) and Cramer's V (for chi-square tests)
-   - **Correlation analysis**: Correlation matrix heatmap showing relationships between all numeric variables and Response
-
-5. **Business Insights & Recommendations**
-   - Key findings summary
-   - Actionable recommendations for campaign targeting
-
-## Key Findings
-
-### Response Rate
-- **15.03%** of customers (333 out of 2,216) responded to the campaign
-
-### Significant Predictors
-
-1. **Income**
-   - Responders have significantly higher income (USD 59,209 vs USD 50,116)
-   - t-statistic = 7.10, p-value < 0.001
-   - Effect size: Small-Medium (Cohen's d)
-   - Percentage difference: 18.1% higher for responders
-
-2. **Wine Spending (MntWines)**
-   - Responders spend significantly more on wine (USD 502.62 vs USD 270.16)
-   - t-statistic = 9.50, p-value < 0.001
-   - Strong predictor of campaign response
-   - Percentage difference: 86.0% higher for responders
-
-3. **Education Level**
-   - Significant association with campaign response (χ² = 23.15, p-value = 0.0001)
-   - Higher education (Graduate, PhD) shows higher response rates
-
-4. **Marital Status**
-   - Significant association with campaign response (χ² = 53.51, p-value < 0.001)
-   - Single (22.51%), Divorced (20.69%), and Widow (23.68%) have higher response rates
-   - Married (11.44%) and Together (10.47%) have lower response rates
-
-### Additional Significant Findings
-
-5. **TotalSpending**
-   - Strongest predictor (correlation: 0.264)
-   - Responders: USD 985.66 vs Non-responders: USD 540.12
-   - Effect size: Medium (Cohen's d = 0.77)
-
-6. **Recency**
-   - Negative correlation with response (-0.200)
-   - Responders have lower recency (35.26 days vs 51.44 days)
-   - More recent customers are more likely to respond
-
-7. **NumCatalogPurchases**
-   - Strong positive correlation (0.220)
-   - Responders make more catalog purchases (4.20 vs 2.40)
-
-### Customer Profile Most Likely to Respond
-- Income > USD 60,000
-- High wine spending (MntWines > USD 400)
-- High total spending
-- Higher education background (Graduate, PhD)
-- Non-traditional marital status (Single, Divorced, Widow)
-- Recent purchase activity (low recency)
-- Frequent catalog purchases
-
-## Recommendations
-
-1. **Target campaigns to high-income customers**
-   - Focus on customers with income > USD 60,000
-   - Optimize income-based segmentation to increase conversion
-
-2. **Focus promotions on high wine spenders**
-   - Target customers with high MntWines values
-   - Suitable for upselling campaigns and loyalty programs
-
-3. **Use combined behavioral and demographic segmentation**
-   - Combine Income, MntWines, Education, and Marital_Status
-   - Build classification models for improved targeting accuracy
-
-**Expected Impact:** With proper segmentation, response rate can potentially increase from 15% to 22-25% for high-priority segments while reducing ineffective promotional costs.
-
-## How to Run
-
-### Prerequisites
-
-```bash
-pip install pandas numpy matplotlib seaborn scipy jupyter
-```
-
-### Running the Analysis
-
-1. Clone or download this repository
-2. Ensure `SupermarketCustomers.csv` is in the same directory (note: file is tab-separated)
-3. Install required libraries:
-   ```bash
-   pip install pandas numpy matplotlib seaborn scipy jupyter
-   ```
-4. Open `SupermarketCustomer.ipynb` in Jupyter Notebook
-5. Run all cells sequentially (the notebook is structured with clear sections)
-
-```bash
-jupyter notebook SupermarketCustomer.ipynb
-```
-
-**Note:** The CSV file uses tab-separated values (`sep='\t'`), not comma-separated.
-
-### Output Files
-
-- `cleaned_supermarket_data.csv` - Cleaned dataset with engineered features
-
-## Statistical Methods Used
-
-- **Descriptive Statistics:** 
-  - Mean, median, quartiles, standard deviation
-  - Skewness calculation for distribution analysis
-  - Value counts and proportions for categorical variables
-  
-- **Inferential Statistics:**
-  - **Independent t-test** (Welch's t-test with unequal variances) for numeric variables
-  - **Chi-square test of independence** for categorical variables
-  - **Effect size calculations:**
-    - Cohen's d for t-tests (interpretation: <0.2 Negligible, <0.5 Small, <0.8 Medium, ≥0.8 Large)
-    - Cramer's V for chi-square tests (interpretation: <0.1 Negligible, <0.3 Small, <0.5 Medium, ≥0.5 Large)
-  - **Correlation analysis** (Pearson correlation matrix)
-  
-- **Data Visualization:**
-  - Box plots (distribution and outliers)
-  - Histograms with KDE (density estimation)
-  - Bar charts (categorical distributions, response rates)
-  - Stacked bar charts (proportion comparisons)
-  - Correlation heatmaps (relationship visualization)
-  - Side-by-side comparison plots (responders vs non-responders)
-
-## Project Status
-
-✅ **Completed**
-- Data cleaning and preparation
-- Feature engineering
-- Exploratory data analysis
-- Inferential statistical analysis
-- Business insights and recommendations
-
-## Future Work
-
-1. Implement segmentation based on recommendations
-2. A/B testing for campaign message and timing optimization
-3. Continuous monitoring and evaluation for improvement
-4. Build predictive models (classification) for campaign response
-5. Develop automated segmentation pipeline
-
-## Author
-
-Capstone Project Module 2 - Data Analyst Bootcamp
-
-## License
-
-This project is for educational purposes.
-
-## References
-
-- Dataset: Supermarket Customers Dataset
-- Statistical methods: Independent t-test, Chi-square test, Effect size measures
-- Tools: Python, Jupyter Notebook, pandas, scipy
+**Stack:** Python · pandas · scikit-learn · scipy / statsmodels · seaborn · DuckDB (SQL companion)
 
 ---
 
-**Note:** This analysis provides actionable insights for improving marketing campaign effectiveness through data-driven customer segmentation.
+## Problem
 
+A supermarket runs five marketing campaigns plus a final pilot campaign
+(`Response`). Only ~15% of customers say yes. The business questions:
+
+1. *Which customer characteristics correlate with campaign acceptance?*
+2. *Can we predict per-customer probability of acceptance?*
+3. *Are there distinct customer segments we should treat differently?*
+
+## Dataset
+
+- **Source:** [Marketing Campaign dataset (Kaggle)](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis)
+- **Shape (raw):** 2,240 rows × 29 columns
+- **Shape (after cleaning):** 2,212 rows × 27 columns
+- **Target:** `Response` (1 = accepted last campaign, 0 = did not)
+- **Positive class rate:** 15.05%
+
+## Data Quality Issues Found and Fixed
+
+| Issue | Action |
+|---|---|
+| 3 customers with `Year_Birth` ∈ {1893, 1899, 1900} (implied age 114–121) | Dropped |
+| 1 customer with `Income = 666,666` (typo) | Dropped (avoids winsorizing valid high earners) |
+| `Marital_Status` values `Absurd`, `YOLO`, `Alone` (7 rows total) | Collapsed into `Other` |
+| `Z_CostContact`, `Z_Revenue` constant columns | Dropped |
+| 24 missing `Income` values (~1%) | Dropped |
+| `Dt_Customer` snapshot reference produced `Tenure_Years = 0` → `CLV = inf` | Snapshot moved to `max(Dt_Customer) + 30d`; `CLV` floored at 0.25 years |
+
+## Methodology
+
+1. **Cleaning** — single linear pipeline, no re-assignment.
+2. **Feature engineering** — `Age`, `Children`, `TotalSpending`,
+   `TotalPurchases`, `AvgTransactionValue`, `Tenure_Years`, `CLV`,
+   `TotalCampaignsAccepted`, channel-share features.
+3. **EDA** — univariate + responder-vs-non-responder comparisons.
+4. **Inferential statistics** — Welch's t-test *and* Mann-Whitney U for every
+   numeric variable, Cohen's *d* / Cramér's *V* for effect size,
+   Benjamini–Hochberg correction across the family of tests.
+5. **Modeling** — Logistic Regression + Random Forest, stratified split,
+   `class_weight="balanced"`, evaluated with ROC-AUC and PR-AUC (not accuracy).
+6. **Segmentation** — K-Means on standardized behavioural features,
+   `k` chosen by elbow + silhouette.
+
+## Key Findings
+
+### Significant predictors of `Response` (ranked by Cohen's *d*, after BH correction)
+
+| Variable | Cohen's *d* | Effect | Responder mean | Non-responder mean |
+|---|---:|---|---:|---:|
+| `TotalCampaignsAccepted` | **1.32** | Large | 0.99 | 0.18 |
+| `TotalSpending` | 0.77 | Medium | \$986 | \$540 |
+| `MntWines` | 0.71 | Medium | \$503 | \$270 |
+| `MntMeatProducts` | 0.68 | Medium | \$294 | \$145 |
+| `NumCatalogPurchases` | 0.63 | Medium | 4.20 | 2.40 |
+| `Recency` | −0.57 | Medium | 35.3 days | 51.5 days |
+| `TotalPurchases` | 0.46 | Small | 15.4 | 12.1 |
+| `Income` | 0.46 | Small | \$60,210 | \$50,497 |
+| `CLV` | 0.29 | Small | \$1,049 | \$732 |
+
+**Not significant** (after BH correction): `Age`, `NumWebVisitsMonth`.
+The original notebook implied `Age` would matter; it does not.
+
+### Response rate by category
+
+- **Education:** PhD 21.0% › Master 15.3% › Graduation 13.6% › 2n Cycle 11.1% › Basic 3.7%
+- **Marital_Status:** Widow 23.7% › Single 22.6% › Divorced 20.8% › Married 11.4% › Together 10.5%
+
+### Predictive model performance (25% stratified holdout)
+
+| Model | ROC-AUC | PR-AUC | Recall (positive class) |
+|---|---:|---:|---:|
+| Logistic Regression | **0.887** | 0.584 | 0.759 |
+| Random Forest | 0.875 | **0.610** | 0.470 |
+
+PR-AUC matters more than accuracy here because the positive class is rare:
+a "always say no" model would score 85% accuracy but is useless.
+
+### Customer segments (K-Means, k = 4)
+
+| Segment | Size | Income | TotalSpending | Past campaigns | Response rate |
+|---|---:|---:|---:|---:|---:|
+| **High-Value Loyal** | 202 | \$80k | \$1,640 | 1.97 | **54.5%** |
+| Established Spenders | 765 | \$69k | \$1,055 | 0.17 | 12.3% |
+| Web-Active Budget | 588 | \$34k | \$209 | 0.11 | 16.0% |
+| Low-Engagement | 657 | \$39k | \$125 | 0.11 | 5.3% |
+
+The smallest segment converts at **3.6× the baseline rate** — that is where
+campaign budget should go first.
+
+## Recommendations
+
+1. **Score and rank, do not rule.** Use `predict_proba` to score every
+   customer and target the top decile. This beats any single-variable rule.
+2. **Prior engagement is the single best signal.** Customers who accepted any
+   prior campaign convert at far above baseline — design a loyalty / VIP
+   track for this group.
+3. **Exclude the *Low-Engagement* segment from broad campaigns** to save
+   spend, or design a separate reactivation offer for them.
+4. **Do not claim uplift without measurement.** Any "+X%" projection must
+   come from a holdout-evaluated model or an A/B test.
+
+## Repo Structure
+
+```
+SupermarketCustomerAnalysis/
+├── SupermarketCustomer.ipynb              # main analysis (run top-to-bottom)
+├── SupermarketCustomers.csv               # raw data (tab-separated)
+├── Supermarket Customers Data Dictionary.pdf
+├── sql/                                   # SQL re-implementation (DuckDB)
+│   ├── 00_setup.sql        ... 05_segmentation.sql
+│   └── README.md
+├── requirements.txt
+├── .gitignore
+├── README.md
+└── LEARNING_ROADMAP.md                    # personal learning plan
+```
+
+## SQL Companion
+
+The same cleaning, EDA, and segmentation steps are re-implemented in pure
+SQL under [`sql/`](sql/README.md), running on DuckDB (no server install,
+just `pip install duckdb`). It exists to show the analysis is reproducible
+in the language hiring managers test for — including window functions,
+CTEs, and conditional aggregates. See [`sql/README.md`](sql/README.md) for
+the file-by-file skill map and a notebook ↔ SQL cross-check.
+
+## How to Run
+
+```bash
+pip install -r requirements.txt
+jupyter notebook SupermarketCustomer.ipynb
+```
+
+The CSV is **tab-separated** (`sep="\t"`). The notebook is designed to run
+top-to-bottom in a single pass and produces `cleaned_supermarket_data.csv`
+with the engineered features and segment labels.
+
+## Limitations
+
+- All customer enrollment dates fall within a single 12-month window, so
+  `Tenure_Years` has limited variance.
+- The `Response` target reflects a single campaign at one point in time;
+  cross-campaign generalization should be validated with new data before any
+  production use.
+- Segmentation here is descriptive, not causal — segments respond
+  *differently*, but we have not shown that targeting them causes a lift.
+
+## License
+
+Educational use.
