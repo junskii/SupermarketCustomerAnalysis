@@ -21,7 +21,7 @@
 CREATE OR REPLACE TABLE customers_raw AS
 SELECT *
 FROM read_csv_auto(
-    'SupermarketCustomers.csv',
+    'data/SupermarketCustomers.csv',
     sep = '\t',
     header = true
 );

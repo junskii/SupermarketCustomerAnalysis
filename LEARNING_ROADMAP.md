@@ -38,12 +38,19 @@ You already use Cohen's *d* and Cramér's *V* (good). Next:
 
 You now have classification + clustering in the portfolio. Extend with:
 
-- **Cross-validation** properly (`StratifiedKFold`), not just one split.
-- **Hyperparameter tuning** (`GridSearchCV` / `Optuna`).
-- **Imbalanced learning**: cost-sensitive learning, SMOTE — and when *not*
-  to use SMOTE.
-- **Model interpretation**: SHAP values for tree models.
-- **Calibration**: do your probabilities actually match observed rates?
+- ~~Cross-validation properly (`StratifiedKFold`), not just one split.~~ ✅
+  done — 5-fold stratified CV added to the notebook.
+- ~~Hyperparameter tuning (`GridSearchCV` / `Optuna`).~~ ✅ done. Honest
+  result: tuning did not beat hand-picked defaults on this dataset size —
+  that finding is documented in the README, not hidden.
+- ~~Model interpretation: SHAP values for tree models.~~ ✅ done — SHAP
+  summary plot added for the Random Forest.
+- ~~Calibration: do your probabilities actually match observed rates?~~ ✅
+  done — Brier score + reliability diagram. Turned up a real finding:
+  Logistic Regression ranks well but is *not* well calibrated; Random
+  Forest is.
+- **Imbalanced learning**: still using `class_weight="balanced"` only.
+  Try SMOTE and compare — and be ready to explain when *not* to use it.
 - **One regression project**: predict a continuous outcome (price, demand,
   churn-time). Right now you only have a classification project.
 
@@ -68,14 +75,20 @@ Recruiters spend ~30 seconds on a portfolio. Every project needs:
 
 ## 6. Engineering hygiene
 
-- **Reproducibility**: `requirements.txt` (now present), pinned versions,
-  one-command run.
-- **Folder layout** when projects grow: `data/`, `notebooks/`, `src/`,
-  `reports/`.
+- ~~Reproducibility: `requirements.txt`, pinned versions, one-command run.~~
+  ✅ done — every package pinned to the exact tested version.
+- ~~Folder layout: `data/`, `notebooks/`.~~ ✅ done. No `src/` or `reports/`
+  yet — there is no reusable module code or standalone report artifact to
+  put in them, so those folders are skipped until there is real content for
+  them, not created empty.
+- ~~Pre-commit hooks: `ruff`.~~ ✅ done (`.pre-commit-config.yaml`).
+  **Deliberately skipped `nbstripout`**: it strips notebook outputs before
+  commit, which would mean the charts and results are no longer visible
+  when someone opens the notebook on GitHub — bad tradeoff for a portfolio
+  piece meant to be *read*, not just run. Revisit only if output diffs
+  actually become a problem.
 - **Version control**: meaningful commits, branches per feature, PR
   descriptions that explain *why* not just *what*.
-- **Pre-commit hooks**: `black`, `ruff`, `nbstripout` so notebooks do not
-  bloat git with output diffs.
 - **Virtual environments**: `venv` or `uv` — never `pip install` system-wide
   again.
 
@@ -113,7 +126,14 @@ one in each of two other domains:
 ## Honest opinion
 
 With the `sql/` folder added, the SQL gap is no longer "missing entirely"
-— it is now "needs more reps". The remaining biggest gap is **a real
-interactive dashboard** (Tableau Public or Power BI) with a live link in
-the README. The modeling, segmentation, *and* SQL we have now close the
-analytical side; the dashboard closes the production side.
+— it is now "needs more reps". Cross-validation, tuning, SHAP, and
+calibration are now in the notebook too, so the modeling section can
+survive a "walk me through your evaluation" interview question, including
+being asked to explain a finding that *didn't* work (tuning not beating
+defaults) rather than only the ones that did.
+
+The remaining biggest gap is still **a real interactive dashboard**
+(Tableau Public or Power BI) with a live link in the README — that
+requires an external account and cannot be built inside this repo alone.
+The analytical side (modeling, segmentation, SQL, interpretability) is now
+in good shape; the dashboard is what closes the production/BI side.
