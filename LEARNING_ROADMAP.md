@@ -1,139 +1,144 @@
-# Data Analyst Roadmap — 2026
+# Roadmap Belajar Data Analyst — 2026
 
-A personal learning plan to take this portfolio from *bootcamp-grade* to
-*hireable-grade*. Ordered by impact on a typical 2026 DA job description.
+Rencana belajar pribadi untuk membawa portofolio ini dari level *bootcamp*
+ke level *siap kerja*. Diurutkan berdasarkan dampaknya ke deskripsi
+pekerjaan Data Analyst tipikal 2026.
 
 ---
 
-## 1. SQL (partially done — keep building)
+## 1. SQL
 
-A SQL re-implementation of this project now lives under [`sql/`](sql/README.md)
-using DuckDB: cleaning, EDA, responder-vs-non comparison, and an RFM
-segmentation built with `NTILE`, `RANK`, and `ROW_NUMBER`. That covers the
-"can you reproduce the analysis in SQL" interview question. Still to do:
+Belum ada implementasi SQL di repo ini. Sebelumnya sempat ada folder `sql/`
+(pakai DuckDB), tapi dihapus karena isinya dibuat lewat sesi AI, bukan hasil
+belajar sendiri — daripada punya kode yang tidak bisa dijelaskan saat
+interview, lebih baik dibangun ulang dari nol saat sudah benar-benar
+menguasainya. Rencana:
 
-- **Practice on real problems**, not your own data:
+- **Latihan dulu di soal nyata**, bukan langsung ke data sendiri:
   [DataLemur](https://datalemur.com), [StrataScratch](https://www.stratascratch.com),
-  LeetCode database. Target 30 medium+ problems before you start applying.
-- **Stretch topics:** recursive CTEs, `LAG`/`LEAD`, `PERCENTILE_CONT`,
-  pivot/unpivot, query optimisation (`EXPLAIN`).
-- **One real Postgres project**: move beyond DuckDB by deploying a small
-  schema to Supabase or Neon — the interview question "have you used a real
-  database" expects a yes.
+  LeetCode database. Target 30 soal medium+ sebelum mulai melamar kerja.
+- **Topik lanjutan:** recursive CTE, `LAG`/`LEAD`, `PERCENTILE_CONT`,
+  pivot/unpivot, query optimization (`EXPLAIN`).
+- **Baru setelah itu**, tulis ulang analisis project ini dalam SQL murni
+  (DuckDB atau Postgres) — dengan tangan sendiri, supaya setiap query bisa
+  dijelaskan baris demi baris kalau ditanya di interview.
 
-## 2. Statistics — beyond p-values
+## 2. Statistik — lebih dari sekadar p-value
 
-You already use Cohen's *d* and Cramér's *V* (good). Next:
+Sudah dipakai Cohen's *d* dan Cramér's *V* untuk effect size (bagus).
+Selanjutnya:
 
-- **Assumptions of every test** you run — write them in markdown *before*
-  running the test. (You will be asked this in interviews.)
-- **Non-parametric tests** (Mann-Whitney, Kruskal-Wallis) for skewed data.
-- **Multiple-testing corrections** (Bonferroni, Benjamini–Hochberg).
-- **A/B testing**: sample size, power, MDE, sequential testing pitfalls.
-  Read: Kohavi, Tang & Xu, *Trustworthy Online Controlled Experiments*.
-- **Bayesian basics**: priors, posteriors, why "this version is 73% likely
-  to be better" is more useful than `p = 0.04`.
+- **Asumsi tiap uji** yang dijalankan — tulis di markdown *sebelum*
+  menjalankan ujinya. (Ini akan ditanya di interview.)
+- **Uji non-parametrik** (Mann-Whitney, Kruskal-Wallis) untuk data yang
+  miring (skewed) — pelajari dulu konsepnya sebelum dipakai di project ini.
+- **Koreksi multiple-testing** (Bonferroni, Benjamini–Hochberg) — kapan
+  perlu dipakai dan kenapa.
+- **A/B testing**: sample size, power, MDE, jebakan sequential testing.
+  Baca: Kohavi, Tang & Xu, *Trustworthy Online Controlled Experiments*.
 
-## 3. ML for analysts
+## 3. ML untuk analyst
 
-You now have classification + clustering in the portfolio. Extend with:
+Sudah ada klasifikasi (Logistic Regression + Random Forest) dan clustering
+(K-Means) di portofolio ini, lengkap dengan cross-validation dan
+hyperparameter tuning. **Penting:** pastikan kamu benar-benar bisa jelaskan
+tiap bagian ini kalau ditanya — kenapa Logistic Regression vs Random Forest,
+apa itu ROC-AUC/PR-AUC, kenapa `class_weight="balanced"`, apa yang dilakukan
+`GridSearchCV`. Selanjutnya:
 
-- ~~Cross-validation properly (`StratifiedKFold`), not just one split.~~ ✅
-  done — 5-fold stratified CV added to the notebook.
-- ~~Hyperparameter tuning (`GridSearchCV` / `Optuna`).~~ ✅ done. Honest
-  result: tuning did not beat hand-picked defaults on this dataset size —
-  that finding is documented in the README, not hidden.
-- ~~Model interpretation: SHAP values for tree models.~~ ✅ done — SHAP
-  summary plot added for the Random Forest.
-- ~~Calibration: do your probabilities actually match observed rates?~~ ✅
-  done — Brier score + reliability diagram. Turned up a real finding:
-  Logistic Regression ranks well but is *not* well calibrated; Random
-  Forest is.
-- **Imbalanced learning**: still using `class_weight="balanced"` only.
-  Try SMOTE and compare — and be ready to explain when *not* to use it.
-- **One regression project**: predict a continuous outcome (price, demand,
-  churn-time). Right now you only have a classification project.
+- **Model interpretation** (SHAP dan sejenisnya) — sengaja belum dipakai di
+  project ini sampai benar-benar dipahami. Pelajari konsepnya dulu secara
+  terpisah sebelum ditambahkan ke portofolio.
+- **Kalibrasi probabilitas** — apakah probabilitas yang diprediksi model
+  benar-benar cocok dengan tingkat kejadian yang diamati? Topik lanjutan,
+  pelajari setelah percaya diri dengan ROC-AUC/PR-AUC.
+- **Imbalanced learning**: saat ini cuma pakai `class_weight="balanced"`.
+  Coba pelajari SMOTE dan bandingkan — termasuk kapan *sebaiknya tidak*
+  dipakai.
+- **Satu project regresi**: prediksi outcome kontinu (harga, demand,
+  churn-time). Saat ini baru ada satu project klasifikasi.
 
-## 4. Visualization & BI
+## 4. Visualisasi & BI
 
-The notebook charts are functional. Production work needs more.
+Chart di notebook sudah cukup fungsional. Kerja produksi butuh lebih dari itu.
 
-- **Dashboards**: build one real Tableau Public or Power BI dashboard from
-  this dataset and embed a working link in the README — not just a badge.
-- **Chart choice**: read Cole Knaflic, *Storytelling with Data* — when to
-  use which chart, what to remove.
-- **Plotly / Altair**: interactive charts inside notebooks for stakeholders.
+- **Dashboard**: bangun satu dashboard Tableau Public atau Power BI
+  sungguhan dari dataset ini, dan tautkan link yang benar-benar aktif di
+  README — bukan cuma badge.
+- **Pemilihan chart**: baca Cole Knaflic, *Storytelling with Data* — kapan
+  pakai chart apa, apa yang perlu dibuang.
+- **Plotly / Altair**: chart interaktif di dalam notebook untuk stakeholder.
 
 ## 5. Storytelling
 
-Recruiters spend ~30 seconds on a portfolio. Every project needs:
+Recruiter biasanya cuma menghabiskan ~30 detik untuk satu portofolio. Setiap
+project butuh:
 
-- **One-paragraph executive summary** at the top — what, so what, now what.
-- **Findings with numbers**, not adjectives. "Top decile responds at 3.6×
-  baseline" beats "high-value segment responds significantly more".
-- **Honest limitations section** — the fastest way to look senior.
+- ~~Ringkasan eksekutif satu paragraf di atas~~ ✅ sudah ada — apa datanya,
+  jadi apa (so what), aksi apa selanjutnya (now what).
+- **Temuan dengan angka**, bukan kata sifat. "Decile teratas merespons pada
+  3,6× baseline" lebih baik daripada "segmen bernilai tinggi merespons jauh
+  lebih banyak".
+- ~~Bagian keterbatasan yang jujur~~ ✅ sudah ada — cara tercepat untuk
+  terlihat senior.
 
-## 6. Engineering hygiene
+## 6. Kerapian engineering (engineering hygiene)
 
-- ~~Reproducibility: `requirements.txt`, pinned versions, one-command run.~~
-  ✅ done — every package pinned to the exact tested version.
-- ~~Folder layout: `data/`, `notebooks/`.~~ ✅ done. No `src/` or `reports/`
-  yet — there is no reusable module code or standalone report artifact to
-  put in them, so those folders are skipped until there is real content for
-  them, not created empty.
-- ~~Pre-commit hooks: `ruff`.~~ ✅ done (`.pre-commit-config.yaml`).
-  **Deliberately skipped `nbstripout`**: it strips notebook outputs before
-  commit, which would mean the charts and results are no longer visible
-  when someone opens the notebook on GitHub — bad tradeoff for a portfolio
-  piece meant to be *read*, not just run. Revisit only if output diffs
-  actually become a problem.
-- **Version control**: meaningful commits, branches per feature, PR
-  descriptions that explain *why* not just *what*.
-- **Virtual environments**: `venv` or `uv` — never `pip install` system-wide
-  again.
+- ~~Reproducibility: `requirements.txt`, versi di-pin, satu perintah untuk
+  jalan.~~ ✅ sudah ada — semua package di-pin ke versi yang sudah diuji.
+- ~~Struktur folder: `data/`, `notebooks/`.~~ ✅ sudah ada.
+- ~~Pre-commit hooks: `ruff`.~~ ✅ sudah ada (`.pre-commit-config.yaml`).
+  **Sengaja tidak pakai `nbstripout`**: itu akan menghapus output notebook
+  sebelum commit, artinya chart dan hasil analisis tidak akan terlihat saat
+  orang membuka notebook di GitHub — trade-off yang buruk untuk portofolio
+  yang memang dibuat untuk *dibaca*, bukan cuma dijalankan.
+- **Version control**: commit yang bermakna, branch per fitur, deskripsi PR
+  yang menjelaskan *kenapa*, bukan cuma *apa*.
+- **Virtual environment**: `venv` atau `uv` — jangan pernah `pip install` ke
+  system lagi.
 
-## 7. Domain breadth
+## 7. Keragaman domain
 
-Recruiters look for *range*. After this project (retail/marketing), build
-one in each of two other domains:
+Recruiter mencari *range*. Setelah project ini (retail/marketing), bangun
+satu project di masing-masing dua domain lain:
 
 - **Finance / fraud** — class imbalance plus regulatory framing.
-- **Operations / logistics** — time series and forecasting.
-- **Product analytics** — funnel analysis, cohort retention, A/B test
-  readout.
+- **Operations / logistics** — time series dan forecasting.
+- **Product analytics** — funnel analysis, cohort retention, A/B test readout.
 
-## 8. Communication & soft skills
+## 8. Komunikasi & soft skill
 
-- **Read** your own analyses out loud in plain English. If a sentence
-  contains "leverage" or "synergy", rewrite it.
-- **Practice mock interviews** with a friend or with [Pramp](https://pramp.com).
-- **Write one short blog post** per project — even on Medium / dev.to. The
-  habit of writing forces you to think clearly.
+- **Baca ulang** analisismu keras-keras dalam bahasa yang sederhana. Kalau
+  ada kalimat yang isinya jargon kosong, tulis ulang.
+- **Latihan mock interview** dengan teman atau lewat [Pramp](https://pramp.com).
+- **Tulis satu blog post pendek** per project — walau cuma di Medium/dev.to.
+  Kebiasaan menulis memaksa kita berpikir lebih jelas.
 
 ---
 
-## Suggested 90-day schedule
+## Jadwal 90 hari yang disarankan
 
-| Weeks | Focus | Deliverable |
+| Minggu | Fokus | Deliverable |
 |---|---|---|
-| 1–2 | SQL fundamentals + window functions | 20 problems solved on DataLemur |
-| 3–4 | ~~Re-implement this project in SQL~~ ✅ done in `sql/`. Next: 10 advanced window problems. | Solved problems committed to a notes repo |
-| 5–6 | A/B testing theory + a simulated A/B project | Notebook + writeup |
-| 7–8 | Time-series forecasting project (new dataset) | Repo with README, models, dashboard |
-| 9–10 | Build a real Tableau / Power BI dashboard on this dataset | Live link in README |
-| 11–12 | Polish all three projects: storytelling, READMEs, blog posts | Three portfolio pieces ready for applications |
+| 1–2 | Dasar SQL + window function | 20 soal terselesaikan di DataLemur |
+| 3–4 | Implementasikan ulang project ini dalam SQL, dengan tangan sendiri | Query SQL yang bisa kamu jelaskan sepenuhnya |
+| 5–6 | Teori A/B testing + project A/B simulasi | Notebook + tulisan |
+| 7–8 | Project forecasting time-series (dataset baru) | Repo dengan README, model, dashboard |
+| 9–10 | Bangun dashboard Tableau/Power BI sungguhan di dataset ini | Link aktif di README |
+| 11–12 | Poles ketiga project: storytelling, README, blog post | Tiga portofolio siap dipakai melamar |
 
-## Honest opinion
+## Pendapat jujur
 
-With the `sql/` folder added, the SQL gap is no longer "missing entirely"
-— it is now "needs more reps". Cross-validation, tuning, SHAP, and
-calibration are now in the notebook too, so the modeling section can
-survive a "walk me through your evaluation" interview question, including
-being asked to explain a finding that *didn't* work (tuning not beating
-defaults) rather than only the ones that did.
+Bagian modeling (Logistic Regression, Random Forest, cross-validation,
+hyperparameter tuning) dan segmentasi (K-Means) di project ini sudah cukup
+matang secara teknis — tapi kamu sendiri yang perlu memastikan bisa
+menjelaskan semuanya dengan lancar, karena itu yang akan ditanya di
+interview, bukan cuma "bisa jalan atau tidak". SHAP, kalibrasi probabilitas,
+dan SQL companion sengaja **belum** ditambahkan lagi sampai benar-benar
+dipelajari dan dikuasai — lebih baik portofolio yang lebih sederhana tapi
+100% bisa dipertanggungjawabkan, daripada yang canggih tapi rapuh saat
+ditanya lebih dalam.
 
-The remaining biggest gap is still **a real interactive dashboard**
-(Tableau Public or Power BI) with a live link in the README — that
-requires an external account and cannot be built inside this repo alone.
-The analytical side (modeling, segmentation, SQL, interpretability) is now
-in good shape; the dashboard is what closes the production/BI side.
+Gap terbesar yang tersisa: **dashboard interaktif sungguhan** (Tableau
+Public atau Power BI) dengan link aktif di README, dan **implementasi SQL**
+yang dikerjakan sendiri dari nol.
